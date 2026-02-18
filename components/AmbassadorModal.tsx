@@ -45,7 +45,7 @@ export const AmbassadorModal: React.FC<AmbassadorModalProps> = ({ isOpen, onClos
               <div className="inline-flex items-center justify-center p-3 bg-gold/10 rounded-full mb-4">
                 <Users className="w-8 h-8 text-gold" />
               </div>
-              <h2 className="text-3xl font-bold tracking-tight mb-2">Join the Sisterhood</h2>
+              <h2 className="text-3xl font-bold tracking-tight mb-2">Start your Fashion journey </h2>
               <p className="text-gray-500 text-sm font-serif italic">Share your style, earn rewards, and inspire our community.</p>
             </div>
 

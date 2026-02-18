@@ -1,5 +1,6 @@
 
 import React from 'react';
+
 import { ShoppingBag, User, Search, Menu, Sparkles } from 'lucide-react';
 
 interface HeaderProps {

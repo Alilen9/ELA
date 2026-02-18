@@ -1,5 +1,6 @@
 // src/types.ts
 
+
 // Define the allowed product categories
 export type ProductCategory =
   | 'TECH WEAR'
@@ -8,8 +9,14 @@ export type ProductCategory =
   | 'MUSIC & LYRICS'
   | 'STREETWEAR & SLANG';
 
+  export type ProductCollection =
+  | 'PREMIUM'
+  | 'TOP_RATED'
+  | 'EXCLUSIVE';
+
 // Product interface
 export interface Product {
+  collection: string;
   id: string;
   name: string;
   category: ProductCategory; // Updated to match your site
@@ -18,6 +25,8 @@ export interface Product {
   image: string;
   isNew?: boolean;
   isBestseller?: boolean;
+  
+  
 }
 
 // CartItem extends Product with quantity
