@@ -14,6 +14,14 @@ export type ProductCategory =
   | 'TOP_RATED'
   | 'EXCLUSIVE';
 
+  export type productType=
+   |'HOODIES'
+    |'JOGGERS'
+    |'T-SHIRTS'
+    |'SWEATSHIRTS';
+    
+
+
 // Product interface
 export interface Product {
   collection: string;
@@ -24,6 +32,7 @@ export interface Product {
   description: string;
   image: string;
   isNew?: boolean;
+  productType: productType;
   isBestseller?: boolean;
   
   

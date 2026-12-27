@@ -1,49 +1,94 @@
 
 import React from 'react';
 import { Product } from '../types';
-import { Heart, Plus } from 'lucide-react';
+import { Heart, Plus, ArrowUpRight } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
   onAddToCart: (p: Product) => void;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({
+  product,
+  onAddToCart
+}) => {
   return (
     <div className="group relative flex flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden bg-gray-100 mb-4 rounded-sm">
-        <img 
-          src={product.image} 
-          alt={product.name} 
-          className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+
+      {/* Product image */}
+      <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-[#FAF8F5]">
+
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
         />
-        <div className="absolute top-3 left-3 flex flex-col space-y-2">
+
+        {/* Product labels */}
+        <div className="absolute top-4 left-4 flex flex-col gap-2">
+
           {product.isNew && (
-            <span className="bg-white text-xs font-bold tracking-widest px-2 py-1 uppercase shadow-sm">New</span>
+            <span className="bg-white/95 text-black text-[9px] font-bold tracking-[0.2em] uppercase px-3 py-2 shadow-sm">
+              New Arrival
+            </span>
           )}
+
           {product.isBestseller && (
-            <span className="bg-black text-white text-xs font-bold tracking-widest px-2 py-1 uppercase shadow-sm">Bestseller</span>
+            <span className="bg-black text-white text-[9px] font-bold tracking-[0.2em] uppercase px-3 py-2">
+              Bestseller
+            </span>
           )}
+
         </div>
-        <button className="absolute top-3 right-3 text-white/50 hover:text-pink-500 transition-colors">
-          <Heart className="w-6 h-6 fill-current" />
+
+        {/* Favourite icon */}
+        <button
+          type="button"
+          aria-label="Add to favourites"
+          className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-gray-700 hover:text-[#C8A24C] hover:scale-110 transition-all duration-300"
+        >
+          <Heart className="w-5 h-5" />
         </button>
-        
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100">
-          <button 
+
+        {/* Add to cart */}
+        <div className="absolute bottom-4 left-4 right-4 opacity-100 translate-y-0 md:opacity-0 md:translate-y-4 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-300">
+
+          <button
+            type="button"
             onClick={() => onAddToCart(product)}
-            className="bg-white text-black px-6 py-2.5 text-xs font-bold tracking-widest uppercase hover:bg-black hover:text-white transition-all flex items-center space-x-2"
+            className="w-full bg-white text-black py-3.5 px-4 flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-all duration-300 shadow-lg"
           >
             <Plus className="w-4 h-4" />
-            <span>Add to Cart</span>
+            Add to Cart
           </button>
+
         </div>
       </div>
-      <div className="flex flex-col items-center text-center">
-        <h3 className="text-sm font-medium text-gray-900 group-hover:text-gold transition-colors">{product.name}</h3>
-        <p className="mt-1 text-sm text-gray-500 font-serif italic">{product.category}</p>
-        <p className="mt-2 text-sm font-semibold tracking-wide">${product.price}</p>
+
+      {/* Product information */}
+      <div className="pt-5 pb-3 text-center">
+
+        <p className="text-[9px] uppercase tracking-[0.25em] text-[#B89545] font-semibold mb-2">
+          {product.category}
+        </p>
+
+        <h3 className="text-sm md:text-base font-medium text-gray-900 tracking-wide group-hover:text-[#B89545] transition-colors">
+          {product.name}
+        </h3>
+
+        <div className="flex items-center justify-center gap-2 mt-3">
+
+          <span className="text-sm font-semibold text-gray-900">
+            KSh {product.price}
+          </span>
+
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#B89545] opacity-0 group-hover:opacity-100 transition-opacity" />
+
+        </div>
+
       </div>
+
     </div>
   );
 };
